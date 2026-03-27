@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="eu" data-theme="default">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teknologia eta Digitalizazioa — DBH4 Azken Hiruhilekoa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav-bar">
+      <a class="nav-brand" onclick="showHome()">Tekno DBH4</a>
+      <button class="nav-home-btn no-print" id="homeBtn" onclick="showHome()">← Hasierara</button>
+      <ul class="nav-links no-print" id="navLinks">
+        <li><a class="nav-link" onclick="openModule(0)">1. astea</a></li>
+        <li><a class="nav-link" onclick="openModule(1)">2. astea</a></li>
+        <li><a class="nav-link" onclick="openModule(2)">3. astea</a></li>
+        <li><a class="nav-link" onclick="openModule(3)">4. astea</a></li>
+        <li><a class="nav-link" onclick="openModule(4)">5. astea</a></li>
+        <li><a class="nav-link" onclick="openModule(5)">6. astea</a></li>
+        <li><a class="nav-link" onclick="openModule(6)">7. astea</a></li>
+        <li><a class="nav-link" onclick="openModule(7)">8. astea</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main-content" id="main">
+
+    <!-- ===================== LANDING PAGE ===================== -->
+    <div id="landing">
+      <div class="hero">
+        <div class="hero-content">
+          <span class="hero-tag">DBH4 — Azken hiruhilekoa</span>
+          <h1 class="hero-title">Teknologia eta Digitalizazioa</h1>
+          <p class="hero-lead">Etxe adimentsua, zibersegurtasuna, pneumatika eta teknologiaren eragina gizartean — 8 asteko ibilbidea zure proiektua amaitzeko.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" onclick="openModule(0)">Hasi 1. astea →</a>
+          </div>
+        </div>
+      </div>
+
+      <section class="module-grid-section">
+        <h2 class="section-heading">8 asteko ibilbidea</h2>
+        <div class="module-grid" id="moduleGrid">
+          <!-- JS fills cards -->
+        </div>
+      </section>
+
+      <!-- ERRUBRIKA OROKORRA -->
+      <section class="module-grid-section">
+        <h2 class="section-heading">Ebaluazio-errubrika orokorra</h2>
+        <div style="overflow-x:auto;">
+          <table class="rubric-table">
+            <thead>
+              <tr>
+                <th>Irizpidea</th>
+                <th>Bikain (9-10)</th>
+                <th>Oso ongi (7-8)</th>
+                <th>Ongi (5-6)</th>
+                <th>Hobetu behar (0-4)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Memoria teknikoa (25%)</td>
+                <td>Osoa, argia, eskema guztiekin, txukuna</td>
+                <td>Ia osoa, zenbait atal hobetzeko</td>
+                <td>Oinarrizkoa, atal batzuk falta</td>
+                <td>Ez du entregatu edo oso osatu gabe</td>
+              </tr>
+              <tr>
+                <td>Ahozko aurkezpena (20%)</td>
+                <td>Hiztegi teknikoa, gardena, denbora errespetatua</td>
+                <td>Ondo azalduta, txikitzen hobetzeko</td>
+                <td>Irakurrita edo konfiantza gutxi</td>
+                <td>Ez du aurkeztu</td>
+              </tr>
+              <tr>
+                <td>Zibersegurtasun gida (15%)</td>
+                <td>Gida osoa, adibide errealak, kontzeptu garrantzitsuak</td>
+                <td>Gida ona, zenbait hutsune</td>
+                <td>Oinarrizkoa, zehaztasun gutxi</td>
+                <td>Ez du entregatu</td>
+              </tr>
+              <tr>
+                <td>Pneumatika / FluidSIM (15%)</td>
+                <td>Zirkuituak zuzenak, kontzeptuak argi</td>
+                <td>Zirkuitu zuzenak akats txikiekin</td>
+                <td>Zirkuitu sinpleak bakarrik</td>
+                <td>Ez du egin</td>
+              </tr>
+              <tr>
+                <td>Pribatutasun protokoloa (10%)</td>
+                <td>Protokolo zehatza eta arrazoitua</td>
+                <td>Protokolo ona</td>
+                <td>Oso laburra</td>
+                <td>Ez du entregatu</td>
+              </tr>
+              <tr>
+                <td>Talde-lana eta jarrera (15%)</td>
+                <td>Parte-hartze aktiboa, taldea bultzatu</td>
+                <td>Parte-hartze ona</td>
+                <td>Gutxienekoa bete</td>
+                <td>Ez du parte hartu</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================== MODULE CONTAINER ===================== -->
+    <div id="moduleContainer" style="display:none;">
+      <div class="module-layout">
+        <aside class="module-sidebar">
+          <h2 class="sidebar-title" id="sidebarModuleTitle">Atalak</h2>
+          <ol class="sidebar-nav" id="sidebarNav"></ol>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" id="progressBar" style="width:0%"></div>
+          </div>
+          <p class="progress-label" id="progressLabel">0 / 0 osatuta</p>
+          <a class="back-to-home" onclick="showHome()">← Hasierara itzuli</a>
+        </aside>
+        <div class="module-sections" id="moduleSections">
+          <!-- JS injects active module sections here -->
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Teknologia eta Digitalizazioa — DBH4 — Azken Hiruhilekoa — CC BY-SA 4.0</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
